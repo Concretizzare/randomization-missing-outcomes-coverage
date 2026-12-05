@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newcommand{\qi}{\mathrm{i}}
+\newcommand{\qj}{\mathrm{j}}
+\newcommand{\qk}{\mathrm{k}}
+\newcommand{\iu}{i}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\diag}{\operatorname{diag}}
+\DeclareMathOperator{\ERF}{ERF}
+\title{The smallest 95\% coverage failure for a randomization interval with missing binary outcomes}
+\author{Davide Colleluori\\[0.35em]\small Independent researcher\\\small \href{https://orcid.org/0009-0009-5145-5279}{ORCID 0009-0009-5145-5279}}
+\date{December 6, 2026 \quad\textbullet\quad Preprint v1.0\\[0.35em]\small\href{https://doi.org/10.5281/zenodo.24877863}{doi:10.5281/zenodo.24877863}}
+\hypersetup{pdftitle={The smallest 95\% coverage failure for a randomization interval with missing binary outcomes},pdfauthor={Davide Colleluori}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Aronow, Chang and Lopatto's interval (6.2) for binary outcomes under complete randomization can fall below its nominal 95\% coverage when outcomes may be missing. The smallest unbalanced design that permits a failure has 53 units, with 12 treated or its arm-swapped equivalent. A rule that hides at most one outcome gives exact coverage $253\,355\,571\,079/266\,783\,135\,710$. We certify minimality by exact finite computation and classify all potential-outcome tables at size 53 for which some missingness rule causes a failure. For unbalanced designs of size at most 53, uniform 95\% coverage holds for mixtures with an assignment-independent component supported on empty and singleton missingness masks if and only if the weight of that component is at least $42\,109/798\,312$.
+\end{abstract}
+
+\section{The interval and previous work}
+
+Consider $n$ labeled units with fixed binary potential outcomes $y_i(1),y_i(0)$. An assignment $\boldsymbol Z$ is uniform over subsets of $m$ treated units, with $0<m<n$. Let $c=n-m$, let $\boldsymbol Y$ be the realized outcome vector before masking, and let $\boldsymbol M$ be the record after masking a set $J$ of unit indices. The estimand is the finite-population average $\tau(\boldsymbol y)=n^{-1}\sum_i (y_i(1)-y_i(0))$. The difference in observed means is denoted by $T$. Section~6 and equation (6.1) of Aronow, Chang and Lopatto allow the missingness indicators to depend on $\boldsymbol Y$ and $\boldsymbol Z$. With fixed potential outcomes, any deterministic mask rule $J(\boldsymbol Z)$ is therefore admissible. \cite{acl-preprint,acl-journal}
+
+For complete data, $L_\alpha$ and $U_\alpha$ are the minimum and maximum of the effects of potential-outcome tables that are possible given the data and pass the two-sided randomization test. The test in equation (2.12) includes ties in the absolute centered statistic, and the compatible set in (2.15) uses $p\ge\alpha$. Definition~6.1 fills each missing treated outcome with 0 and each missing control outcome with 1 to obtain $\boldsymbol Y^{(-)}$. The other completion $\boldsymbol Y^{(+)}$ reverses these imputations. Equation (6.2), on p.~14 of the journal article, is
+\begin{equation*}
+\begin{split}
+\mathcal I^\circ_\alpha(\boldsymbol M,\boldsymbol Z)=\big[\,&
+ \min\{L_\alpha(\boldsymbol Y^{(-)},\boldsymbol Z),T(\boldsymbol Y^{(-)},\boldsymbol Z)\},\\
+ &\max\{U_\alpha(\boldsymbol Y^{(+)},\boldsymbol Z),T(\boldsymbol Y^{(+)},\boldsymbol Z)\}\,\big].
+\end{split}
+\end{equation*}
+Proposition~6.2 on the same page asserts $\Pr(\tau(\boldsymbol y)\in\mathcal I^\circ_\alpha)\ge1-\alpha$ in (6.3) for $m<n$ and fixed potential outcomes and $\alpha\in(0,1)$, with probability over the randomization. We study this printed interval at $\alpha=1/20$ in unbalanced designs ($2m\ne n$). \cite{acl-preprint,acl-journal}
+
+P.~M.\ Aronow's audit entry P003-E004, dated October 25, 2026, already shows that Proposition~6.2 is false as stated. Its example has $\alpha=109/500$, $n=20$, $m=3$ and coverage $891/1140$. The audit proves the balanced case and gives a correction for general allocations using the hull of exact intervals over all completions. It leaves unresolved failures at $\alpha=0.05$ and $0.10$, the smallest example, and the allocations for which (6.2) can fail. The present results address failure and minimality at $0.05$, classify the allocations and tables at that minimum, and give the mixture threshold for $n\le53$. These results are to our knowledge new, based on the literature and code search dated December 5, 2026. \cite{audit}
+
+\begin{theorem}\label{thm:main}
+At $\alpha=1/20$, every unbalanced design with $n\le52$ has coverage at least $19/20$ under every missingness rule. At $n=53$, the only tables admitting coverage below $19/20$, up to unit relabeling and exchange of arms, have $m=12$ and counts $(v_{11},v_{10},v_{01},v_{00})=(13,0,40,0)$ or $(0,40,0,13)$. On each, the minimum coverage is $253\,355\,571\,079/266\,783\,135\,710$, attained by a rule that hides at most one outcome.
+\end{theorem}
+
+\section{Exact inversion and worst-case masks}\label{sec:inversion}
+
+Write $N=\binom nm$. A potential-outcome table with counts $v=(v_{11},v_{10},v_{01},v_{00})$ has effect $\tau_v=(v_{10}-v_{01})/n$. If $x_{ab}$ units of type $(a,b)$ are treated, then $0\le x_{ab}\le v_{ab}$ and $\sum_{a,b}x_{ab}=m$. This assignment class has weight $\prod_{a,b}\binom{v_{ab}}{x_{ab}}$ and success counts $s=x_{11}+x_{10}$ in treatment and $t=v_{11}+v_{01}-x_{11}-x_{01}$ in control. Let $w_v(s,t)$ be the sum of weights for classes with those counts. The table counts $v$ can realize a given labeled outcome vector with counts $(s,t)$ if and only if $w_v(s,t)>0$. Indeed, a realization with the same counts can be relabeled within each arm to match the outcomes unit by unit.
+
+Set
+\[
+ T(s,t)=\frac{s}{m}-\frac{t}{c},\qquad
+ D_v(s,t)=\big|n(cs-mt)-mc(v_{10}-v_{01})\big|.
+\]
+The scaled distance $D_v$ is $nmc$ times the absolute centered statistic in the test. An effect $\tau_v$ has witness $v$ at $(s,t)$ exactly when $w_v(s,t)>0$ and
+\begin{equation}\label{eq:tail}
+ \sum_{(a,b):\,D_v(a,b)\ge D_v(s,t)} w_v(a,b)\
+ \ge\ q,\qquad q=\lceil N/20\rceil .
+\end{equation}
+Let $L(s,t)$ and $U(s,t)$ be the extrema of these witnessed effects together with $T(s,t)$. We check that the witnessed set is nonempty for every count pair in the designs used here. Equation (6.2) applies $L$ to the lower completion and $U$ to the upper completion.
+
+Starting from the complete counts $(s,t)$, the lower completion can reach every integer pair in $[0,s]\times[t,c]$ by masking treated successes and control failures. The upper completion can reach every integer pair in $[s,m]\times[0,t]$ by masking treated failures and control successes. Thus some mask excludes the true effect $\tau_v$ on the assignment exactly when
+\begin{equation}\label{eq:rectangles}
+ \max_{(a,b)\in[0,s]\times[t,c]}L(a,b)>\tau_v \quad\text{or}\quad
+ \min_{(a,b)\in[s,m]\times[0,t]}U(a,b)<\tau_v .
+\end{equation}
+Each maximum or minimum is over integer pairs. Either comparison alone suffices, even if the two completing count pairs require different masks. Let $E_v$ be the sum of $w_v(s,t)$ over the pairs satisfying this condition, counted once each. One can choose a witnessing mask separately for each assignment, so the worst-case exclusion probability is exactly $E_v/N$. A random conditional mask law also has exclusion probability at most $E_v/N$, since only assignments counted by $E_v$ permit exclusions. The uniform coverage criterion is therefore $E_v\le K$, where $K=\lfloor N/20\rfloor$.
+
+Exchanging the arms and exchanging the two potential outcomes for each unit negate the effect and the statistic and interchange the roles of the completions. Complementing every bit also negates the effect and statistic and interchanges the completions. In each case the test and the reflected interval give the same coverage, and mask cardinalities are preserved. We can therefore enumerate only $m<n/2$. Complementation sends $v$ to $(v_{00},v_{01},v_{10},v_{11})$ within a design.
+
+\section{The counterexample at size 53}\label{sec:example}
+
+Treat 12 of 53 units. Label the first 13 units $0,\ldots,12$ and give them type $(1,1)$. The other 40 have type $(0,1)$. Let $S$ count treated units of type $(1,1)$. Hide unit 0 exactly when $S=0$. The true effect is $-40/53$ and the complete-data counts are $(S,41)$. The assignment weight for $S=s$ is $\binom{13}{s}\binom{40}{12-s}$.
+
+At complete counts $(s,41)$ the upper endpoint covers for all $s$ and the lower endpoint excludes exactly for $s\ge6$. At $S=0$, unit 0 is a control with outcome 1. Masking it leaves the lower completion unchanged and gives $(0,40)$ in the upper completion. Here $T(0,40)=-40/41<-40/53$. The maximum tail numerator at $(0,40)$ among tables of effect at least $-40/53$ that can realize these counts is $12\,699\,369\,111$, below $N/20$. Thus the upper endpoint excludes at $S=0$.
+
+For these endpoint calculations, assign counterfactual 1 to $i,j,k,\ell$ units from the treated successes, treated failures, control successes and control failures, respectively. All possible counts are obtained as
+\[
+ (i+k,\ s-i+\ell,\ t-k+j,\ n-s-t-j-\ell),
+ \qquad
+ 0\le(i,j,k,\ell)\le(s,m-s,t,c-t)
+\]
+with coordinatewise integer bounds. For the upper endpoint, first compare $T$ with the true effect. If $T$ is below it, maximize the numerator in \eqref{eq:tail} over the enumerated tables with effect at least the true effect. For the lower endpoint apply the same calculation after bit complementation, at $(m-s,c-t)$ with the negated true effect. The companion checks these comparisons using products of binomial coefficients with integer distances, and separately using unit-by-unit dynamic programming with rational distances. In the latter calculation, each unit extends a partial assignment by incrementing either the treated count and treated successes or the control successes, with weights summed over paths leading to the same state.
+
+The exclusions are disjoint classes $S=0$ and $S\ge6$, of respective weights $5\,586\,853\,480$ and $7\,840\,711\,151$. Thus the coverage is
+\[
+ 1-\frac{\binom{40}{12}+\sum_{s=6}^{12}\binom{13}{s}\binom{40}{12-s}}{\binom{53}{12}}
+ =\frac{253\,355\,571\,079}{266\,783\,135\,710}<\frac{19}{20}.
+\]
+
+\section{Minimality and classification}\label{sec:minimality}
+
+For each design with $3\le n\le52$ and $0<m<n/2$, the witness file supplies pairs $(v,r)$ with integer radii $r$. The verifier recomputes the mass with $D_v\ge r$ and requires it to be at least $q$. This certifies $\tau_v$ for each $(s,t)$ with $w_v(s,t)>0$ and $D_v(s,t)\le r$. The verifier requires at least one certified effect per count pair. By combining just the certified effects with $T$ it obtains $L'\ge L$ and $U'\le U$. Replacing $L,U$ by $L',U'$ in \eqref{eq:rectangles} can only increase the flagged set, so its weight bounds $E_v$ from above for each true table. The verifier checks this weight against $K$ for every table. All 650 designs pass, using 306,355 witness tails out of 7,360,795 design--table pairs. Sizes below 3 cannot have two nonempty unbalanced arms.
+
+At $n=53$, we compute the exact endpoints for all 26 designs with $m<n/2$. For each table, sort distances in descending order, accumulate their weights until the sum reaches $q$, and take the corresponding distance as a radius. The inequality $D_v(s,t)\le r$ includes the whole boundary level, which is essential when several pairs share the same distance. The rectangle computation gives $E_v>K$ only for $m=12$ and the two tables in Theorem~\ref{thm:main}. Both have $E_v=13\,427\,564\,631$, the weight attained by the rule of Section~\ref{sec:example} and its bit complement. Arm exchange transfers these cases to $m=41$. This completes the proof of Theorem~\ref{thm:main}. The integer arrays in the enumeration use signed 64-bit counts. All weights and cumulative masses are bounded by $N\le2^{53}$.
+
+The minimality result uses the inclusive conventions throughout. The test includes $D_v(a,b)=D_v(s,t)$ in its tail, accepts $p=\alpha$, and counts equality at either interval endpoint as coverage. With $n\le52$, the exact scan gives 182 unbalanced designs whose maximal exclusion count equals the positive integer budget $\lfloor N/20\rfloor$, counting both arm orientations. Another 38 designs have budget zero and full coverage. At the integer budget the worst-case coverage is $1-\lfloor N/20\rfloor/N$, equal to $19/20$ exactly when $20$ divides $N$. None of these designs has worst-case coverage exactly $19/20$. The strict acceptance rule $p>\alpha$ is outside the calculation.
+
+\section{Sharp mixture threshold}\label{sec:mixture}
+
+For each assignment $z$, let the conditional law of the mask be
+\[
+ P_z=\lambda\nu+(1-\lambda)R_z,\qquad 0\le\lambda\le1,
+\]
+where $\nu$ is the same probability law for every assignment and is supported on masks $J$ with $|J|\le1$. The residual law $R_z$ can be arbitrary. The common component is a one-step minorization, and exclusion probabilities are linear in the two components.
+
+\begin{theorem}\label{thm:mixture}
+For a common-component weight $\lambda$, interval (6.2) at $\alpha=1/20$ has coverage at least $19/20$ for every such mixture on every unbalanced design with $n\le53$ if and only if $\lambda\ge42\,109/798\,312$.
+\end{theorem}
+
+The audit's balanced-design result gives the same minimum sample size and the same uniform mixture threshold if balanced designs are also included. \cite{audit}
+
+\begin{proof}
+Theorem~\ref{thm:main} ensures coverage for every mask law except in the two critical tables and their arm swaps. It suffices to compute both branch maxima on $(13,0,40,0)$, since the reflected cases preserve mask sizes and exclusion probabilities. The common branch is an average over fixed masks. Permutations within types reduce the possible fixed masks to $\varnothing$, $\{0\}$ and $\{13\}$.
+
+For a fixed singleton, let $d$ be the treated potential outcome of the hidden unit and $\eta$ its treatment indicator. Given $S=s$, the class $(s,\eta)$ has weight
+\[
+ \binom{13-d}{s-\eta d}\binom{39+d}{12-s-\eta(1-d)},
+\]
+where out-of-range binomial coefficients are zero. The two completions have counts $(s-\eta d,41)$ and $(s+\eta(1-d),40+\eta)$, respectively. The lower endpoint thus uses the complete-data comparisons of Section~\ref{sec:example}. For the upper endpoint with control count~40, the comparison at treated count~0 was computed there. At treated counts~1 and~2 the compatible table $(12,0,40,1)$ has effect $-40/53$ and tail numerators $68\,418\,609\,207$ and $189\,707\,551\,410$, respectively, both above $N/20$. At treated counts $s\ge3$ the statistic $T(s,40)$ alone reaches the true effect or exceeds it. These checks cover every positive-weight class. Summing weights over exclusions gives
+\[
+\begin{array}{c|r}
+ \text{Fixed mask}&\text{Exclusion count}\\ \hline
+ \varnothing & 7\,840\,711\,151\\
+ \{0\} & 10\,387\,567\,671\\
+ \{13\} & 11\,751\,508\,587
+\end{array}
+\]
+
+The largest common-branch count is $B=11\,751\,508\,587$, attained by the point mass on $\{13\}$. The residual count is at most $A=13\,427\,564\,631$, attained by the rule of Section~\ref{sec:example}. The two choices can be made in the same mixture, so the largest exclusion probability is $(\lambda B+(1-\lambda)A)/N$. Since $B<N/20<A$, this probability is at most $1/20$ exactly when
+\[
+ \lambda\ge \frac{A-N/20}{A-B}=\frac{42\,109}{798\,312}.
+\]
+The maximizing mixture has coverage exactly $19/20$ at the threshold and strictly lower coverage below it. The comparison uses $N/20$ because the mixture averages exclusion counts.
+\end{proof}
+
+\section{Certificates and reproducibility}
+
+The companion's \path{certificates/README.md} gives commands and expected outputs. The file \path{Controesempio.json} specifies the potential outcomes and the rule by homogeneous blocks, with unit 0 in a block by itself. Each assignment is represented by its treated counts across the blocks. Absent classes have an empty mask.
+
+The extended verifier, \path{verifica_esatta.py}, compares the complete endpoint arrays and the compact-rule counts from two exact implementations. With \texttt{--minimo}, it checks the SHA-256 reference to \path{certificato-testimoni.jsonl} and recomputes the witness inequalities and the lower-size exclusion bounds. The output verdict has \texttt{verdict} set to \texttt{accepted} and \path{minimo_certificato} set to \texttt{true}.
+
+The checks below run from the companion's \texttt{certificates} directory with Python~3 and assertions enabled. The two programs that enumerate designs, \texttt{certifica\_testimoni.py} and \texttt{certifica\_classi.py}, use NumPy.
+\begin{verbatim}
+python3 -B verifica_esatta.py --test
+python3 -B verifica_esatta.py Controesempio.json --minimo
+python3 -B verifica_regola.py Controesempio.json
+python3 -B certifica_testimoni.py verifica certificato-testimoni.jsonl
+python3 -B certifica_classi.py 53 53 --uscita ricontrollo-53.json
+python3 -B verifica_soglia.py
+\end{verbatim}
+The focused rule check recomputes the counterexample class by class. The witness checker validates the supplied radii and exclusion bounds without constructing the full interval endpoints. The class enumeration recomputes the classification at 53, and the mixture check verifies the fixed-mask counts and the exact threshold. The file \path{lean/Statement.lean} records the restricted coverage claim \path{VitaCopertura.copertura95} with a \texttt{sorry} placeholder. The results here use the mathematical arguments and exact computation above.
+
+\begin{samepage}
+\paragraph{Contributions and use of AI.}
+Davide Colleluori directed the project and submitted the result. OpenAI Codex agents running GPT-6.2 Sol and GPT-6.2 Astra found the counterexample, the minimality certificate and the mixture threshold, wrote the verification code and drafted the manuscript. Claude Opus 5.5 (Anthropic) independently reviewed the mathematical argument and the extended verifier, recomputing the results with its own code.\par
+\end{samepage}
+
+\begin{thebibliography}{9}
+\bibitem{acl-preprint} P.~M.\ Aronow, Haoge Chang, and Patrick Lopatto.
+\emph{Fast computation of exact confidence intervals for randomized experiments with binary outcomes}.
+arXiv:2305.09906v2, June 18, 2025, Sections~2.2.1 and~6, Definition~6.1, equation~(6.2), and Proposition~6.2.
+\href{https://arxiv.org/html/2305.09906v2}{arXiv v2}.
+
+\bibitem{acl-journal} P.~M.\ Aronow, Haoge Chang, and Patrick Lopatto.
+\emph{Fast computation of exact confidence intervals for randomized experiments with binary outcomes}.
+Journal of Econometrics \textbf{251} (2025), 106056, Section~6, p.~14.
+\href{https://doi.org/10.1016/j.jeconom.2025.106056}{Journal article}.
+
+\bibitem{audit} P.~M.\ Aronow.
+\emph{Corrections to: Fast computation of exact confidence intervals for randomized experiments with binary outcomes}.
+Audit entry P003-E004, October 25, 2026.
+\href{https://pmaronow.github.io/llm-audit/works/P003/#P003-E004}{Audit entry}.
+\end{thebibliography}
+
+\end{document}

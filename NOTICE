@@ -1,0 +1,16 @@
+The smallest 95% coverage failure for a randomization interval with missing binary outcomes
+
+Code copyright 2026 Davide Colleluori.
+The manuscript and its LaTeX source are licensed under CC BY 4.0.
+The Lean and Python sources are licensed under Apache 2.0.
+
+The Lean statement imports Mathlib, which retains its own notices.
+https://github.com/leanprover-community/mathlib4
+
+The manuscript credits P. M. Aronow, Haoge Chang, and Patrick Lopatto
+for the original interval and proposition (Journal of Econometrics, 2025).
+https://doi.org/10.1016/j.jeconom.2025.106056
+
+The manuscript credits P. M. Aronow's audit entry P003-E004 for the
+previous counterexample and the two proposed corrections.
+https://pmaronow.github.io/llm-audit/works/P003/#P003-E004

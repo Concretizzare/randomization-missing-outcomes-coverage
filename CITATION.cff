@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the version of the companion you used."
+title: "The smallest 95% coverage failure for a randomization interval with missing binary outcomes: companion"
+type: software
+license: Apache-2.0
+version: '1.0'
+date-released: 2026-12-06
+repository-code: "https://github.com/Concretizzare/randomization-missing-outcomes-coverage"
+authors:
+  - family-names: Colleluori
+    given-names: Davide
+    affiliation: Independent researcher
+    orcid: "https://orcid.org/0009-0009-5145-5279"
+keywords:
+  - randomization inference
+  - binary outcomes
+  - missing outcomes
+  - exact confidence intervals
+  - computer-assisted proof
+preferred-citation:
+  type: unpublished
+  title: "The smallest 95% coverage failure for a randomization interval with missing binary outcomes"
+  authors:
+    - family-names: Colleluori
+      given-names: Davide
+      affiliation: Independent researcher
+      orcid: "https://orcid.org/0009-0009-5145-5279"
+  year: 2026
+  doi: "10.5281/zenodo.24877863"
+  url: "https://doi.org/10.5281/zenodo.24877863"

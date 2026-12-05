@@ -1,0 +1,13 @@
+.lake/
+__pycache__/
+*.aux
+*.log
+*.out
+*.olean
+*.ilean
+.DS_Store
+
+/certificates/verdetto-confutazione.json
+/certificates/ricontrollo-53.json
+/certificates/ricontrollo-3-52.json
+/certificates/certificato-classi.json
